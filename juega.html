@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juega · Aprendizaje con videojuegos</title>
+<meta name="claude:search" content="Juego de preguntas dentro de una consola portátil dibujada, con tiempo, vidas, rachas, puntos de experiencia, niveles, insignias, estadísticas y tabla de puntajes. Tiene modo de preguntas sobre la investigación, trivia de videojuegos con API y ronda creada con IA.">
+<meta name="description" content="Reto gamificado con tiempo, vidas, rachas, puntos, niveles e insignias.">
+<script>(function(){var r=document.documentElement,t=r.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.setAttribute("data-bs-theme",t);})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%231b1b2f%22%20d%3D%22M2%200h4v1H2zM1%201h1v1H1zM6%201h1v1H6zM0%202h1v4H0zM7%202h1v4H7zM1%206h1v1H1zM6%206h1v1H6zM2%207h4v1H2z%22/%3E%3Cpath%20fill%3D%22%23fcbc3c%22%20d%3D%22M2%201h4v1H2zM1%202h6v4H1zM2%206h4v1H2z%22/%3E%3Cpath%20fill%3D%22%23fff3b0%22%20d%3D%22M3%202h1v1H3zM2%203h1v2H2z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="librerias/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="estilos/fuentes.css">
+<link rel="stylesheet" href="estilos/general.css">
+<link rel="stylesheet" href="estilos/juega.css">
+</head>
+<body data-pagina="juega">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<nav class="navbar navbar-expand-lg sticky-top barra" aria-label="Principal">
+  <div class="container-xl">
+    <a class="navbar-brand" href="index.html">
+      <svg viewBox="0 0 8 8" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges"><path fill="#1b1b2f" d="M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v4H0zM7 2h1v4H7zM1 6h1v1H1zM6 6h1v1H6zM2 7h4v1H2z"/><path fill="#fcbc3c" d="M2 1h4v1H2zM1 2h6v4H1zM2 6h4v1H2z"/><path fill="#fff3b0" d="M3 2h1v1H3zM2 3h1v2H2z"/><path fill="#d98a12" d="M6 3h1v3H6zM4 6h2v1H4z"/></svg>
+      <span>Aprendizaje con videojuegos</span>
+    </a>
+    <div class="d-flex align-items-center gap-2 order-lg-last ms-auto ms-lg-3">
+      <a class="hud" href="juega.html#perfil" aria-label="Tu nivel y experiencia">
+        <span class="hud-nv" id="hud-nv">Nv 1</span>
+        <span class="hud-barra"><span id="hud-xp" style="width:0%"></span></span>
+        <span class="hud-pts" id="hud-pts">0 XP</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-lg-4 gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="investigacion.html">Investigación</a></li>
+        <li class="nav-item"><a class="nav-link active" href="juega.html" aria-current="page">Juega</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="contenido" class="noche">
+
+<header class="cabecera oscura">
+  <div class="container-xl">
+    <p class="ruta"><a href="index.html">Inicio</a> / Juega</p>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <h1>El reto del aprendizaje con videojuegos</h1>
+        <p>Retos graduales, retroalimentación inmediata con explicación, puntos de experiencia, rachas e insignias: lo que dice la investigación, aplicado aquí.</p>
+      </div>
+      <button class="btn btn-juego" type="button" data-bs-toggle="modal" data-bs-target="#como">Cómo se juega</button>
+    </div>
+  </div>
+</header>
+
+<section class="band noche pt-4">
+  <div class="container-xl">
+    <div class="row g-4 g-xl-5 align-items-start">
+      <div class="col-lg-7">
+        <div class="consola" id="consola">
+          <div class="pantalla">
+            <div class="barra-sup">
+              <span class="vidas" id="vidas" aria-label="Vidas"></span>
+              <span class="marcador"><span id="racha" class="racha"></span><b id="puntos">0</b> pts</span>
+            </div>
+            <div class="vista" id="vista" aria-live="polite"></div>
+          </div>
+          <div class="mandos" aria-hidden="true">
+            <span class="cruceta"><i></i><i></i></span>
+            <span class="marca-consola">APRENDE·BOY</span>
+            <span class="botones"><button tabindex="-1" id="btn-b" type="button">B</button><button tabindex="-1" id="btn-a" type="button">A</button></span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <aside class="perfil" id="perfil" aria-label="Tu perfil de jugador">
+          <div class="perfil-nv">
+            <span class="nv-num" data-nv-num>1</span>
+            <div><b data-nv-nombre>Novato</b><span data-nv-xp>0 XP</span></div>
+          </div>
+          <div class="barra-xp"><span data-nv-barra style="width:0%"></span></div>
+          <h3>Estadísticas</h3>
+          <div class="stats">
+            <div><b id="st-partidas">0</b>partidas jugadas</div>
+            <div><b id="st-precision">0 %</b>de precisión</div>
+            <div><b id="st-racha">×0</b>mejor racha</div>
+            <div><b id="st-resp">0</b>preguntas respondidas</div>
+          </div>
+          <h3>Insignias <span data-ins-cuenta>0 de 12</span></h3>
+          <ul class="insignias" data-insignias></ul>
+          <h3>Mejores puntajes</h3>
+          <ol class="tabla" id="tabla"></ol>
+          <div class="perfil-pie">
+            <button class="mini-btn" id="sonido" type="button" aria-pressed="true">Sonido: sí</button>
+            <button class="mini-btn" id="reiniciar" type="button">Reiniciar progreso</button>
+          </div>
+          <p class="fuente-mini">Tu progreso se guarda solo en este navegador.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Instrucciones -->
+<div class="modal fade" id="como" tabindex="-1" aria-labelledby="como-titulo" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="como-titulo">Cómo se juega</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <ol class="pasos">
+          <li><span data-ico="mando"></span><div><b>Elige un modo</b>Reto de la investigación (en español), trivia gamer en vivo desde una API o una ronda creada con IA cuando está disponible.</div></li>
+          <li><span data-ico="rayo"></span><div><b>Responde a tiempo</b>Tienes 20 segundos por pregunta (12 en modo difícil). Mientras más rápido aciertes, más puntos ganas.</div></li>
+          <li><span data-ico="flama"></span><div><b>Mantén la racha</b>Con 3 aciertos seguidos tus puntos valen ×1.5 y con 5 valen ×2.</div></li>
+          <li><span data-ico="corazon"></span><div><b>Cuida tus vidas</b>Tienes tres. Cada error o tiempo agotado te quita una.</div></li>
+          <li><span data-ico="trofeo"></span><div><b>Sube de nivel</b>Cada acierto da 10 XP; terminar la ronda da 20 y una ronda perfecta, 30 más.</div></li>
+        </ol>
+        <p class="mt-3 mb-0"><b>Atajos:</b> teclas 1 a 4 para responder y Enter para continuar.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-juego" data-bs-dismiss="modal">¡Entendido!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="pie">
+  <div class="container-xl">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <b>El aprendizaje con videojuegos</b>
+        <p>Ricardo Enrique Rincón Aldama · Ingeniería en Sistemas Computacionales, grupo 371-V<br>Tecnológico de Estudios Superiores de Cuautitlán Izcalli · Taller de Investigación II<br>Docente: Luis Gerardo Ortega Ortiz · <span id="anio">2026</span></p>
+      </div>
+      <div class="col-lg-6">
+        <b>Recorre el sitio</b>
+        <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="investigacion.html">Investigación</a><a href="juega.html">Juega</a><a href="catalogo.html">Catálogo</a></nav>
+        <p>Hecho con HTML5, CSS3, JavaScript y Bootstrap 5.3. APIs: Wikipedia y Open Trivia DB (contenidos bajo CC BY-SA 4.0).</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+
+<script src="librerias/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/juega.js"></script>
+</body>
+</html>

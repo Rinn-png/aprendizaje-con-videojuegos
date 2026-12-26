@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo · Aprendizaje con videojuegos</title>
+<meta name="claude:search" content="Catálogo filtrable de doce juegos que se usan para aprender, como Minecraft Education, Duolingo y Kerbal Space Program. Cada tarjeta abre una ficha con idea para clase y resumen de Wikipedia; se pueden marcar favoritos, ordenar y buscar otros juegos.">
+<meta name="description" content="Doce juegos educativos con ficha, idea para usarlos en clase, favoritos y resúmenes de Wikipedia.">
+<script>(function(){var r=document.documentElement,t=r.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.setAttribute("data-bs-theme",t);})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%231b1b2f%22%20d%3D%22M2%200h4v1H2zM1%201h1v1H1zM6%201h1v1H6zM0%202h1v4H0zM7%202h1v4H7zM1%206h1v1H1zM6%206h1v1H6zM2%207h4v1H2z%22/%3E%3Cpath%20fill%3D%22%23fcbc3c%22%20d%3D%22M2%201h4v1H2zM1%202h6v4H1zM2%206h4v1H2z%22/%3E%3Cpath%20fill%3D%22%23fff3b0%22%20d%3D%22M3%202h1v1H3zM2%203h1v2H2z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="librerias/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="estilos/fuentes.css">
+<link rel="stylesheet" href="estilos/general.css">
+<link rel="stylesheet" href="estilos/catalogo.css">
+</head>
+<body data-pagina="catalogo">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<nav class="navbar navbar-expand-lg sticky-top barra" aria-label="Principal">
+  <div class="container-xl">
+    <a class="navbar-brand" href="index.html">
+      <svg viewBox="0 0 8 8" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges"><path fill="#1b1b2f" d="M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v4H0zM7 2h1v4H7zM1 6h1v1H1zM6 6h1v1H6zM2 7h4v1H2z"/><path fill="#fcbc3c" d="M2 1h4v1H2zM1 2h6v4H1zM2 6h4v1H2z"/><path fill="#fff3b0" d="M3 2h1v1H3zM2 3h1v2H2z"/><path fill="#d98a12" d="M6 3h1v3H6zM4 6h2v1H4z"/></svg>
+      <span>Aprendizaje con videojuegos</span>
+    </a>
+    <div class="d-flex align-items-center gap-2 order-lg-last ms-auto ms-lg-3">
+      <a class="hud" href="juega.html#perfil" aria-label="Tu nivel y experiencia">
+        <span class="hud-nv" id="hud-nv">Nv 1</span>
+        <span class="hud-barra"><span id="hud-xp" style="width:0%"></span></span>
+        <span class="hud-pts" id="hud-pts">0 XP</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-lg-4 gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="investigacion.html">Investigación</a></li>
+        <li class="nav-item"><a class="nav-link" href="juega.html">Juega</a></li>
+        <li class="nav-item"><a class="nav-link active" href="catalogo.html" aria-current="page">Catálogo</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="contenido">
+
+<header class="cabecera">
+  <div class="container-xl">
+    <p class="ruta"><a href="index.html">Inicio</a> / Catálogo</p>
+    <h1>Catálogo de juegos educativos</h1>
+    <p>Doce juegos que ya se usan para aprender. Abre su ficha para ver cómo usarlo en clase y su resumen en vivo de Wikipedia, y guarda tus favoritos.</p>
+    <div class="apis" aria-live="polite">
+      <span class="api" id="api-wiki"><i></i>Wikipedia API: comprobando…</span>
+    </div>
+  </div>
+</header>
+
+<section class="band blanca" data-xp="catalogo">
+  <div class="container-xl">
+    <div class="controles">
+      <div class="buscar">
+        <label class="visually-hidden" for="cat-buscar">Buscar en el catálogo</label>
+        <input class="form-control" id="cat-buscar" type="search" placeholder="Buscar por nombre, materia o mecánica" autocomplete="off">
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <label for="cat-orden" class="text-nowrap">Ordenar</label>
+        <select class="form-select" id="cat-orden">
+          <option value="az">Nombre (A a Z)</option>
+          <option value="za">Nombre (Z a A)</option>
+          <option value="area">Por área</option>
+        </select>
+      </div>
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" role="switch" id="cat-fav">
+        <label class="form-check-label" for="cat-fav">Solo favoritos</label>
+      </div>
+    </div>
+    <div class="filtros mb-3" id="cat-areas" role="group" aria-label="Filtrar por área"></div>
+    <p class="conteo" id="cat-conteo" aria-live="polite"></p>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4" id="cat"></div>
+    <p class="vacio" id="cat-vacio" hidden>Ningún juego coincide con esa búsqueda.</p>
+
+    <div class="wiki-buscar">
+      <h3>Busca cualquier otro juego en Wikipedia</h3>
+      <form id="wiki-form" class="wiki-form">
+        <div class="buscar">
+          <label class="visually-hidden" for="wiki-q">Juego a buscar</label>
+          <input class="form-control" id="wiki-q" type="search" placeholder="Ej. The Oregon Trail, Brain Training, Typing of the Dead" autocomplete="off">
+        </div>
+        <button class="btn btn-juego" type="submit">Buscar</button>
+      </form>
+      <div class="wiki-res" id="wiki-res" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Ficha del juego -->
+<div class="modal fade" id="ficha" tabindex="-1" aria-labelledby="ficha-titulo" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content ficha">
+      <div class="modal-header">
+        <h2 class="modal-title" id="ficha-titulo">Juego</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <div class="ficha-port" id="ficha-port"></div>
+            <dl>
+              <dt>Área</dt><dd id="ficha-area"></dd>
+              <dt>Nivel</dt><dd id="ficha-nivel"></dd>
+              <dt>Mecánica</dt><dd id="ficha-mec"></dd>
+            </dl>
+          </div>
+          <div class="col-md-7">
+            <p id="ficha-desc"></p>
+            <div class="idea"><b>Idea para usarlo en clase:</b> <span id="ficha-clase"></span></div>
+            <div class="vivo-caja mt-3">
+              <h4>Resumen en vivo de Wikipedia</h4>
+              <p id="ficha-vivo"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-juego-claro btn-chico" id="ficha-fav" aria-pressed="false">Agregar a favoritos</button>
+        <a class="btn btn-juego btn-chico" id="ficha-wiki" href="#" target="_blank" rel="noopener">Leer en Wikipedia</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="pie">
+  <div class="container-xl">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <b>El aprendizaje con videojuegos</b>
+        <p>Ricardo Enrique Rincón Aldama · Ingeniería en Sistemas Computacionales, grupo 371-V<br>Tecnológico de Estudios Superiores de Cuautitlán Izcalli · Taller de Investigación II<br>Docente: Luis Gerardo Ortega Ortiz · <span id="anio">2026</span></p>
+      </div>
+      <div class="col-lg-6">
+        <b>Recorre el sitio</b>
+        <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="investigacion.html">Investigación</a><a href="juega.html">Juega</a><a href="catalogo.html">Catálogo</a></nav>
+        <p>Hecho con HTML5, CSS3, JavaScript y Bootstrap 5.3. APIs: Wikipedia y Open Trivia DB (contenidos bajo CC BY-SA 4.0).</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+
+<script src="librerias/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/catalogo.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* ===== Página de investigación ===== */
+/* Subnavegación con ScrollSpy y avance de lectura */
+.subnav{position:sticky;top:var(--alto-nav);z-index:1010;background:var(--bg);border-bottom:2px solid var(--linea)}
+.subnav .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;padding-block:8px}
+.subnav .nav::-webkit-scrollbar{display:none}
+.subnav .nav-link{flex:none;white-space:nowrap;font-weight:700;font-size:15px;color:var(--muted);border-radius:999px;padding:8px 14px;min-height:44px;display:flex;align-items:center;gap:6px}
+.subnav .nav-link.active{background:var(--ink);color:var(--bg)}
+.subnav .visto{display:none;width:16px;height:16px;border-radius:4px;background:var(--verde);color:#fff;font-size:11px;line-height:16px;text-align:center}
+.subnav .nav-link.leida .visto{display:inline-block}
+.avance-lectura{height:5px;background:var(--linea)}
+.avance-lectura span{display:block;height:100%;width:0;background:var(--moneda)}
+
+/* Conceptos */
+.concepto{background:var(--tarjeta);border:3px solid var(--sombra);border-radius:14px;box-shadow:6px 6px 0 var(--sombra);overflow:hidden;display:flex;flex-direction:column;height:100%}
+.concepto h3{margin:0;padding:18px 20px;color:#fff;font-size:24px}
+.c1 h3{background:var(--azul)}.c2 h3{background:var(--acento)}.c3 h3{background:var(--ladrillo)}
+.concepto p{padding:0 20px;margin:16px 0 0}
+.concepto .ej{font-size:15px;color:var(--muted)}
+.concepto .chips{padding:16px 20px 20px;margin-top:auto}
+.nota-gee{margin-top:30px;font-size:18px;max-width:72ch;padding-left:18px;border-left:6px solid var(--moneda)}
+
+/* Actividad: clasifica el ejemplo */
+.clasif{margin-top:40px;padding:clamp(18px,3vw,28px);background:var(--cielo-band);border:3px solid var(--sombra);border-radius:16px}
+.clasif-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.clasif-cab h3{margin:0}
+.marcador-c{font:700 18px var(--f-titulo)}
+.ejemplo{background:var(--bg);border:2px solid var(--sombra);border-radius:12px;padding:16px;height:100%;display:flex;flex-direction:column;gap:12px}
+.ejemplo p{margin:0;font-weight:600}
+.ejemplo .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.ejemplo .btns button{min-height:44px;padding:8px 12px;border:2px solid var(--sombra);border-radius:8px;background:var(--tarjeta);color:var(--ink);font:700 14px var(--f-texto);cursor:pointer}
+.ejemplo .btns button:hover:not([disabled]){background:var(--moneda);color:#14161f}
+.ejemplo .btns button.bien{background:#8fd16a;color:#14161f}
+.ejemplo .btns button.mal{background:#ff9d8c;color:#14161f}
+.ejemplo .exp{font-size:14px;margin:0;color:var(--muted)}
+
+/* Contexto */
+.dato{background:rgba(0,0,0,.18);border:3px solid rgba(0,0,0,.35);border-radius:14px;padding:20px;height:100%}
+.dato b{display:block;font:700 clamp(40px,5vw,60px)/1 var(--f-titulo);color:var(--moneda);white-space:nowrap}
+.dato span{display:block;font-size:17px;margin-top:8px}
+.dato small{display:block;font-size:13px;opacity:.85;margin-top:8px}
+.implica{font-size:20px;max-width:62ch;margin:0}
+
+/* Evidencia */
+.barras{display:grid;gap:18px;margin-top:22px}
+.fila{display:grid;gap:6px}
+.fila-cab{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.fila-cab span{color:var(--muted);font-size:14px;text-align:right}
+.pista{position:relative;height:30px;border:3px solid var(--sombra);border-radius:6px;background:var(--tarjeta);overflow:hidden}
+.pista i{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+.relleno{height:100%;width:0;background:var(--azul);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font:700 15px var(--f-titulo);transition:width 1s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.relleno.ns{background:repeating-linear-gradient(45deg,#8b96a8 0 8px,#a8b2c2 8px 16px);color:#14161f}
+.escala{position:relative;height:18px;font-size:13px;color:var(--muted)}
+.escala span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.que-es{font-weight:700;padding:0;border:0;background:none;color:var(--azul);text-decoration:underline;min-height:44px}
+.factores h3{margin-top:0}
+.factores ul{list-style:none;padding:0;margin:12px 0 28px;display:grid;gap:10px}
+.factores li{position:relative;padding-left:34px}
+.factores li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border:2px solid var(--sombra);border-radius:4px}
+.si li::before{background:#5cc15a}.no li::before{background:var(--acento)}
+
+/* Institución */
+.inst-datos{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.inst-datos li{font-size:14px;line-height:1.35}
+.inst-datos b{display:block;font:700 clamp(26px,3vw,34px)/1.1 var(--f-titulo);color:var(--azul)}
+.fair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fair div{background:var(--bg);border:3px solid var(--sombra);border-radius:14px;padding:16px;box-shadow:5px 5px 0 var(--sombra)}
+.fair b{display:block;font:700 54px/1 var(--f-titulo);color:var(--acento)}
+.fair span{display:block;font:700 20px var(--f-titulo);margin:4px 0}
+.fair p{margin:0;font-size:15px;color:var(--muted)}
+
+/* Casos (carrusel nativo) */
+.car-ctl{display:flex;gap:10px}
+.redondo{width:46px;height:46px;border-radius:50%;border:3px solid var(--sombra);background:var(--bg);color:var(--ink);font:700 26px/1 var(--f-titulo);cursor:pointer;box-shadow:3px 3px 0 var(--sombra)}
+.redondo:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sombra)}
+.carrusel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 22px;scrollbar-width:thin}
+.caso{flex:0 0 min(330px,84%);scroll-snap-align:start;background:var(--tarjeta);border:3px solid var(--sombra);border-radius:14px;padding:20px;box-shadow:5px 5px 0 var(--sombra);display:flex;flex-direction:column;gap:8px}
+.caso .lugar{font-size:13px;font-weight:700;color:var(--muted)}
+.caso .res{font:700 38px/1 var(--f-titulo);color:var(--acento)}
+.caso .res-txt{font-size:15px;margin:0}
+.caso h3{font-size:20px;margin:8px 0 0}
+.caso .mat{font-size:14px;color:var(--muted);margin:0}
+.caso .que{font-size:15px;margin:0}
+.caso .f{margin-top:auto;font-size:13px;color:var(--muted);padding-top:8px;border-top:2px dashed var(--linea)}
+
+/* Conclusiones y fuentes */
+.concl-c{background:rgba(0,0,0,.2);border:3px solid rgba(0,0,0,.35);border-radius:14px;padding:20px;height:100%}
+.concl-c h3{color:var(--moneda);font-size:22px}
+.concl-c p{margin:0;font-size:16px}
+.refs{display:grid;gap:12px;padding-left:22px;margin:20px 0 0;max-width:110ch}
+.refs li{font-size:15px;line-height:1.5;padding-left:6px;overflow-wrap:anywhere}

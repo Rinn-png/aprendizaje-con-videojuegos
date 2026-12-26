@@ -1,0 +1,120 @@
+/* Datos del sitio «El aprendizaje con videojuegos»
+   Fuentes: reporte de investigación de campo (TESCI, 2026) y referencias APA al final. */
+window.DATOS = {
+  // ---------- Banco de preguntas (reto de la investigación) ----------
+  preguntas: [
+    { q: "¿Qué es la gamificación?", o: ["Usar elementos de diseño de juegos en contextos que no son juegos", "Jugar videojuegos comerciales durante la clase", "Programar un videojuego desde cero", "Sustituir al profesor por una aplicación"], c: 0, e: "Deterding et al. (2011) la definen como el uso de elementos de diseño de juegos (puntos, niveles, insignias, retos) en contextos que no son de juego." },
+    { q: "Usar Angry Birds para explicar el tiro parabólico es un ejemplo de…", o: ["Aprendizaje basado en juegos", "Gamificación", "Juego serio", "Realidad aumentada"], c: 0, e: "El aprendizaje basado en juegos usa un juego ya existente como medio para enseñar un tema concreto (Observatorio de Innovación Educativa, 2016)." },
+    { q: "Un juego diseñado desde su origen con un propósito educativo se llama…", o: ["Juego serio", "Juego casual", "eSport", "Gamificación"], c: 0, e: "Los juegos serios se crean con una intención educativa o informativa, no solo para entretener." },
+    { q: "Según The CIU, ¿cuántos videojugadores había aproximadamente en México al cierre de 2025?", o: ["73.8 millones", "25 millones", "120 millones", "45 millones"], c: 0, e: "The Competitive Intelligence Unit estimó alrededor de 73.8 millones de jugadores de seis años o más (citado en ITSitio, 2026)." },
+    { q: "¿Cuál es el dispositivo más usado para jugar en México?", o: ["El teléfono inteligente", "La consola", "La computadora", "La tableta"], c: 0, e: "Al cierre de 2025, el 85.9 % de los jugadores usaba el smartphone (The CIU, citado en ITSitio, 2026)." },
+    { q: "En el metaanálisis de Clark et al. (2016), los juegos digitales comparados con condiciones sin juego tuvieron un efecto en el aprendizaje de…", o: ["g = 0.33, positivo y moderado", "g = −0.33, negativo", "Ningún efecto", "g = 2.5, enorme"], c: 0, e: "Los juegos digitales mejoraron de forma significativa el aprendizaje frente a condiciones sin juego (g = 0.33)." },
+    { q: "Según Wouters et al. (2013), los juegos serios frente a la enseñanza convencional…", o: ["Mejoraron el aprendizaje y la retención, pero no fueron más motivadores", "Fueron más motivadores, pero no mejoraron el aprendizaje", "No tuvieron ningún efecto", "Empeoraron la retención"], c: 0, e: "Hubo mejoras en aprendizaje (d = 0.29) y retención (d = 0.36); la diferencia en motivación no fue significativa." },
+    { q: "¿Cuándo dieron mejores resultados los juegos serios según Wouters et al. (2013)?", o: ["Combinados con otros métodos, en varias sesiones y en grupo", "Usados una sola vez y en solitario", "Sin participación del docente", "Solo como premio al final de la clase"], c: 0, e: "Los efectos fueron mayores al complementarlos con otra instrucción, usarlos en varias sesiones y jugar en grupo." },
+    { q: "¿Qué unidad publicó el reporte «Edu Trends: Gamificación» (2016)?", o: ["El Observatorio de Innovación Educativa del Tec de Monterrey", "La SEP", "El IFT", "La UNESCO"], c: 0, e: "Hoy se llama Observatorio IFE y pertenece al Instituto para el Futuro de la Educación del Tec de Monterrey." },
+    { q: "En la visión FAIR del Instituto para el Futuro de la Educación, ¿qué significa la «I»?", o: ["Inclusiva", "Interactiva", "Inmersiva", "Individual"], c: 0, e: "FAIR: Flexible, Adecuada, Inclusiva y Relevante (IFE, 2025)." },
+    { q: "En el Campus Estado de México del Tec, ¿qué estrategia se usó en Lengua española?", o: ["Desafíos de ortografía con medallas y puntos de experiencia", "Un videojuego de disparos", "Exámenes sin retroalimentación", "Lentes de realidad virtual"], c: 0, e: "Los alumnos se motivaron a mejorar su escritura (Observatorio de Innovación Educativa, 2016)." },
+    { q: "¿Cuál de estas opciones es un RIESGO de la gamificación?", o: ["Los alumnos al final del ranking pueden perder la motivación", "Da retroalimentación inmediata", "Permite retos graduales", "Aumenta la participación"], c: 0, e: "Un ranking mal diseñado puede desmotivar a quien va abajo; por eso se recomiendan equipos y metas personales." },
+    { q: "Según Vesselinov y Grego (2012), ¿cuántas horas promedio de Duolingo equivalen a un primer semestre universitario de español?", o: ["34 horas", "10 horas", "120 horas", "300 horas"], c: 0, e: "El rango fue de 26 a 49 horas. El estudio lo financió la empresa, así que conviene tomarlo con cautela (Loewen et al., 2019)." },
+    { q: "En el estudio de la QUT (2019) con Minecraft en clases de matemáticas, ¿qué mejoró tras tres meses?", o: ["La comprensión de las matemáticas y la confianza", "Solo la velocidad para teclear", "La asistencia a clase", "Nada"], c: 0, e: "Participaron 307 alumnos y 14 docentes de seis escuelas de Queensland (Minecraft Education, s.f.)." },
+    { q: "¿Qué es lo PRIMERO al diseñar una clase con juegos?", o: ["Definir el objetivo de aprendizaje", "Elegir el juego más popular", "Poner un ranking", "Comprar consolas"], c: 0, e: "Primero el objetivo; después se eligen el juego o las mecánicas que lo apoyan." },
+    { q: "Para James Paul Gee (2003), los buenos videojuegos…", o: ["Incorporan principios sólidos de aprendizaje", "Solo sirven para entretener", "Siempre distraen al estudiante", "Sustituyen a la escuela"], c: 0, e: "Retroalimentación constante, retos a la medida del jugador y aprendizaje por ensayo y error." },
+    { q: "En el curso gamificado de la Universidad Tecnológica de Delft, 10,000 puntos equivalían a…", o: ["La calificación máxima", "Un premio en efectivo", "Un día sin clases", "Una medalla decorativa"], c: 0, e: "El curso, con más de 400 alumnos, mejoró su tasa de aprobación y la participación voluntaria." },
+    { q: "¿Qué iniciativa del IFE financia proyectos de innovación propuestos por profesores?", o: ["Novus", "TecPrize", "Edu Bits", "IFE Launch"], c: 0, e: "Novus acompaña, asesora y financia proyectos de innovación educativa de los propios docentes." },
+  ],
+
+  // ---------- Catálogo de juegos educativos ----------
+  // wiki: títulos candidatos en es.wikipedia (se usa el primero que exista)
+  juegos: [
+    { id: "minecraft", clase: "Construir a escala un monumento histórico o modelar fracciones con bloques en equipos.", t: "Minecraft Education", wiki: ["Minecraft Education", "Minecraft: Education Edition", "Minecraft"], area: "Varias", nivel: "Primaria a universidad", mec: "Construcción y exploración", ico: "cubo", col: "#5aa646",
+      d: "Versión educativa del juego de construcción por bloques. Los docentes la usan para matemáticas, programación, historia y química con retos y mundos diseñados para clase." },
+    { id: "duolingo", clase: "Retos semanales de racha por equipos para practicar vocabulario fuera del aula.", t: "Duolingo", wiki: ["Duolingo"], area: "Idiomas", nivel: "Todas las edades", mec: "Rachas, XP y ligas", ico: "letras", col: "#58b300",
+      d: "Aplicación para aprender idiomas con lecciones cortas, puntos de experiencia, rachas diarias y ligas semanales: un caso clásico de gamificación." },
+    { id: "kahoot", clase: "Repaso de 10 minutos al cierre de la clase, con un análisis de las preguntas más falladas.", t: "Kahoot!", wiki: ["Kahoot!"], area: "Repaso", nivel: "Secundaria a universidad", mec: "Cuestionarios en vivo con ranking", ico: "pregunta", col: "#46178f",
+      d: "Plataforma de cuestionarios en tiempo real: cada alumno responde desde su teléfono y gana puntos por acertar rápido. Se usa en el Tec para repasar por equipos." },
+    { id: "scratch", clase: "Programar un minijuego que explique un tema de otra materia, como el ciclo del agua.", t: "Scratch", wiki: ["Scratch (lenguaje de programación)", "Scratch"], area: "Programación", nivel: "Primaria a bachillerato", mec: "Crear juegos con bloques", ico: "codigo", col: "#e6880f",
+      d: "Entorno del MIT para programar con bloques visuales. Los estudiantes aprenden lógica y algoritmos creando sus propios juegos y animaciones." },
+    { id: "ksp", clase: "Comprobar la diferencia entre alcanzar altura y alcanzar órbita con una bitácora de pruebas.", t: "Kerbal Space Program", wiki: ["Kerbal Space Program"], area: "Ciencias", nivel: "Bachillerato y universidad", mec: "Simulación de cohetes", ico: "cohete", col: "#2e7bd6",
+      d: "Simulador para diseñar cohetes y ponerlos en órbita. Obliga a entender empuje, gravedad y mecánica orbital por ensayo y error." },
+    { id: "portal2", clase: "Resolver niveles y explicar por escrito qué ley de la física permitió superarlos.", t: "Portal 2", wiki: ["Portal 2"], area: "Ciencias", nivel: "Secundaria a universidad", mec: "Rompecabezas de física", ico: "portal", col: "#e07b1a",
+      d: "Juego de rompecabezas basado en portales, gravedad y momento. Se ha usado en clases de física y pensamiento lógico." },
+    { id: "acorigins", clase: "Recorrido guiado por el antiguo Egipto con una ficha de preguntas para cada parada.", t: "Assassin's Creed Origins: Discovery Tour", wiki: ["Assassin's Creed: Origins", "Assassin's Creed Origins"], area: "Historia", nivel: "Bachillerato y universidad", mec: "Recorrido histórico guiado", ico: "piramide", col: "#c99a2e",
+      d: "Su modo Discovery Tour quita el combate y convierte el antiguo Egipto en un museo interactivo con recorridos guiados por historiadores." },
+    { id: "civ6", clase: "Comparar las decisiones de dos civilizaciones y relacionarlas con hechos históricos reales.", t: "Civilization VI", wiki: ["Sid Meier's Civilization VI", "Civilization VI"], area: "Historia", nivel: "Bachillerato y universidad", mec: "Estrategia por turnos", ico: "castillo", col: "#3a6ea5",
+      d: "Juego de estrategia para guiar una civilización a lo largo de la historia: economía, ciencia, diplomacia y geografía en cada decisión." },
+    { id: "simcity", clase: "Diseñar una ciudad con presupuesto fijo y justificar cada decisión de política pública.", t: "SimCity", wiki: ["SimCity (videojuego de 1989)", "SimCity"], area: "Ciencias sociales", nivel: "Secundaria a universidad", mec: "Simulación urbana", ico: "ciudad", col: "#3f9fb5",
+      d: "Simulador para planear y administrar una ciudad. Introduce urbanismo, presupuesto público y efectos de cada decisión en la población." },
+    { id: "geoguessr", clase: "Rondas por equipos donde cada respuesta se argumenta con pistas geográficas.", t: "GeoGuessr", wiki: ["GeoGuessr"], area: "Geografía", nivel: "Secundaria a universidad", mec: "Adivinar lugares del mundo", ico: "globo", col: "#2f8f6b",
+      d: "Te deja en un punto aleatorio del mundo con imágenes a nivel de calle y debes deducir dónde estás: paisaje, idioma, clima y señales." },
+    { id: "foldit", clase: "Introducción a la estructura de las proteínas con un rompecabezas guiado.", t: "Foldit", wiki: ["Foldit"], area: "Ciencias", nivel: "Bachillerato y universidad", mec: "Rompecabezas científico", ico: "molecula", col: "#8a5cc2",
+      d: "Juego de rompecabezas para plegar proteínas creado por la Universidad de Washington. Sus jugadores han contribuido a investigaciones científicas reales." },
+    { id: "msfs", clase: "Planear un vuelo entre dos ciudades y analizar el clima y el relieve de la ruta.", t: "Microsoft Flight Simulator", wiki: ["Microsoft Flight Simulator (2020)", "Microsoft Flight Simulator"], area: "Geografía", nivel: "Bachillerato y universidad", mec: "Simulación de vuelo", ico: "avion", col: "#3d7fd9",
+      d: "Simulador de vuelo con el planeta completo a escala. Sirve para geografía, meteorología y la física del vuelo." },
+  ],
+
+  // ---------- Casos de estudio y éxito ----------
+  casos: [
+    { g: "tec", lugar: "Campus Guadalajara · PrepaTec", quien: "Hrvoje Morić", materia: "Liberalismo y expansión (historia)", que: "Plataforma Schoology con vocabulario de juego y avatares de personajes históricos.", res: "95 %", resTxt: "de los alumnos dijo que no imaginaría la clase sin gamificación.", f: "Observatorio de Innovación Educativa (2016)" },
+    { g: "tec", lugar: "Campus Estado de México · PrepaTec", quien: "Priscila Quiñones y Jonathan Velázquez", materia: "Lengua española", que: "Desafíos de ortografía con medallas y puntos de experiencia.", res: "Ortografía", resTxt: "Los alumnos se motivaron a mejorar su escritura.", f: "Observatorio de Innovación Educativa (2016)" },
+    { g: "tec", lugar: "Campus Estado de México", quien: "Luis Vargas", materia: "Diseño y desarrollo de máquinas (7.º semestre)", que: "Medallas y ranking por equipos con Socrative y Kahoot!; puntos extra para los tres primeros lugares.", res: "Equipos", resTxt: "Práctica replicable de motivación por equipos; no reporta dato cuantitativo.", f: "Observatorio de Innovación Educativa (2016)" },
+    { g: "tec", lugar: "Campus Ciudad de México", quien: "Gilberto Huesca", materia: "Fundamentos de programación y Bases de datos", que: "Ocho niveles e insignias dentro de Blackboard.", res: "8 niveles", resTxt: "Objetivo: más estudio fuera de clase y mejores resultados en exámenes rápidos.", f: "Observatorio de Innovación Educativa (2016)" },
+    { g: "tec", lugar: "Campus Monterrey", quien: "Elvira Rincón", materia: "Matemáticas I", que: "Tres actividades por equipo con dificultad progresiva.", res: "Largo plazo", resTxt: "El aprendizaje se mantuvo o mejoró a largo plazo.", f: "Observatorio de Innovación Educativa (2016)" },
+    { g: "tec", lugar: "Campus Toluca", quien: "Enrique Bores y Fernando Martín del Campo", materia: "Administración y comportamiento organizacional", que: "Curso-taller gamificado.", res: "150+", resTxt: "profesores han participado en su curso-taller; recibió el Premio de Innovación Educativa.", f: "Observatorio de Innovación Educativa (2016)" },
+    { g: "ife", lugar: "IFE · Novus", quien: "City Lab: The Game", materia: "Urbanismo", que: "Juego de mesa con realidad aumentada y animaciones 3D.", res: "179", resTxt: "estudiantes participaron.", f: "IFE (2025)" },
+    { g: "ife", lugar: "IFE · Novus", quien: "JANUS", materia: "Plataforma educativa", que: "Plataforma gamificada con narrativa de misión espacial e insignias semanales.", res: "Narrativa", resTxt: "Misión espacial como hilo conductor del curso.", f: "IFE (2025)" },
+    { g: "ife", lugar: "IFE Living Lab · Chile", quien: "Simulador de gestión de proyectos", materia: "Gestión de proyectos", que: "Estudio de concentración con EEG portátil mientras los alumnos usan un simulador gamificado.", res: "15", resTxt: "estudiantes en el piloto.", f: "IFE (2025)" },
+    { g: "mundo", lugar: "Queensland, Australia", quien: "Minecraft Education", materia: "Matemáticas", que: "Estudio de la QUT (2019) con 307 alumnos y 14 docentes de seis escuelas.", res: "3 meses", resTxt: "bastaron para ver avances en comprensión matemática y confianza.", f: "Minecraft Education (s.f.)" },
+    { g: "mundo", lugar: "Irlanda", quien: "Minecraft Education", materia: "Primaria", que: "Entrevistas a 11 docentes sobre su experiencia en el aula.", res: "4 beneficios", resTxt: "colaboración, creatividad, inclusión y trabajo con el currículo; también barreras tecnológicas.", f: "Slattery et al. (2023)" },
+    { g: "mundo", lugar: "Estados Unidos", quien: "Duolingo", materia: "Español", que: "Estudio de efectividad con estudiantes sin conocimientos previos.", res: "34 h", resTxt: "promedio para cubrir un primer semestre universitario (estudio financiado por la empresa).", f: "Vesselinov y Grego (2012)" },
+    { g: "mundo", lugar: "Países Bajos", quien: "Universidad Tecnológica de Delft", materia: "Curso de más de 400 alumnos", que: "Sistema de puntos: 10,000 puntos equivalían a la calificación máxima.", res: "↑ Aprobación", resTxt: "y más participación voluntaria.", f: "Observatorio de Innovación Educativa (2016)" },
+  ],
+
+  // ---------- Insignias ----------
+  insignias: [
+    { id: "primera", n: "Primera partida", d: "Termina tu primera ronda del reto.", ico: "estrella" },
+    { id: "racha5", n: "En racha", d: "Acierta 5 preguntas seguidas.", ico: "flama" },
+    { id: "perfecto", n: "Ronda perfecta", d: "Termina una ronda sin errores.", ico: "corona" },
+    { id: "veloz", n: "Velocista", d: "Responde bien en menos de 4 segundos.", ico: "rayo" },
+    { id: "investigador", n: "Investigador", d: "Lee todas las secciones de la investigación.", ico: "libro" },
+    { id: "clasificador", n: "Clasificador", d: "Completa la actividad de clasificar ejemplos.", ico: "etiqueta" },
+    { id: "diaria", n: "Pregunta del día", d: "Acierta la pregunta del día en el inicio.", ico: "calendario" },
+    { id: "bibliotecario", n: "Bibliotecario", d: "Abre 3 fichas del catálogo.", ico: "estante" },
+    { id: "turista", n: "Turista digital", d: "Visita las 4 páginas del sitio.", ico: "brujula" },
+    { id: "conectado", n: "Conectado", d: "Juega una ronda con la API de Open Trivia DB.", ico: "enchufe" },
+    { id: "copiloto", n: "Copiloto", d: "Juega una ronda creada con IA.", ico: "chispa" },
+    { id: "leyenda", n: "Leyenda", d: "Llega al nivel 6.", ico: "trofeo" },
+  ],
+
+
+  clasificar: [
+    { t: "Un profesor da puntos e insignias en Classroom por entregar las tareas a tiempo.", r: "gam", e: "Se agregan mecánicas de juego a una actividad que no es un juego." },
+    { t: "En Historia se juega Civilization VI para analizar cómo crece un imperio.", r: "abj", e: "Se usa un juego comercial que ya existe para trabajar un tema concreto." },
+    { t: "Un hospital entrena a su personal con un simulador creado para atender emergencias.", r: "serio", e: "El juego se diseñó desde su origen con un propósito formativo." },
+    { t: "Una maestra usa Angry Birds para explicar el tiro parabólico.", r: "abj", e: "Es el ejemplo clásico de aprendizaje basado en juegos." },
+    { t: "Un curso en línea muestra un ranking semanal y niveles de experiencia.", r: "gam", e: "Ranking y niveles son elementos de diseño de juegos aplicados a un curso." },
+    { t: "Una organización crea un videojuego para que los jóvenes entiendan una crisis humanitaria.", r: "serio", e: "Como Darfur is Dying: un juego hecho para informar y concientizar." },
+  ],
+
+  niveles: [
+    { xp: 0, n: "Novato" }, { xp: 120, n: "Aprendiz" }, { xp: 320, n: "Explorador" },
+    { xp: 650, n: "Estratega" }, { xp: 1100, n: "Experto" }, { xp: 1700, n: "Leyenda" },
+  ],
+
+  fuentes: [
+    "Clark, D. B., Tanner-Smith, E. E., & Killingsworth, S. S. (2016). Digital games, design, and learning: A systematic review and meta-analysis. Review of Educational Research, 86(1), 79–122. https://doi.org/10.3102/0034654315582065",
+    "Deterding, S., Dixon, D., Khaled, R., & Nacke, L. (2011). From game design elements to gamefulness: Defining \"gamification\". En Proceedings of the 15th International Academic MindTrek Conference (pp. 9–15). ACM. https://doi.org/10.1145/2181037.2181040",
+    "Gee, J. P. (2003). What video games have to teach us about learning and literacy. Palgrave Macmillan.",
+    "Guzmán Rivera, M. Á., Escudero-Nahón, A., & Canchola-Magdaleno, S. L. (2020). «Gamificación» de la enseñanza para ciencia, tecnología, ingeniería y matemáticas: cartografía conceptual. Sinéctica, (54). https://www.redalyc.org/journal/998/99863569004/99863569004.pdf",
+    "Instituto Federal de Telecomunicaciones. (2025). Reporte especial: Estado del gaming en México. Primer semestre (ola) 2025. https://somosaudiencias.ift.org.mx/archivos/1_Videojuegos_1S2025.pdf",
+    "Instituto para el Futuro de la Educación. (2025). IFE Impact Report 2024-2025. Tecnológico de Monterrey. https://tec.mx/sites/default/files/repositorio/ife/pdf/IFE-Impact-Report-2-Febrero-2024-2025-tec-de-monterrey.pdf",
+    "ITSitio. (2026a). ¿Cuánto cuesta realmente convertirse en gamer en México? https://www.itsitio.com/mx/gaming/cuanto-cuesta-realmente-convertirse-en-gamer-en-mexico/",
+    "ITSitio. (2026b). México supera los 76 millones de gamers: ¿cómo evoluciona la experiencia de juego? https://www.itsitio.com/mx/?p=197934",
+    "Loewen, S., Crowther, D., Isbell, D. R., Kim, K. M., Maloney, J., Miller, Z. F., & Rawal, H. (2019). Mobile-assisted language learning: A Duolingo case study. ReCALL, 31(3), 293–311. https://doi.org/10.1017/S0958344019000065",
+    "Minecraft Education. (s.f.). New study: Understanding the impact of Minecraft in the math classroom. Microsoft. https://education.minecraft.net/blog/new-study-understanding-the-impact-of-minecraft-in-the-math-classroom",
+    "Observatorio de Innovación Educativa. (2016). Edu Trends: Gamificación. Tecnológico de Monterrey. https://observatorio.tec.mx/wp-content/uploads/2023/03/09.EduTrendsGamificacion.pdf",
+    "Slattery, E., O'Brien, M., & Walsh, K. (2023). Teachers' experience of using Minecraft Education in primary school: An Irish perspective. Irish Educational Studies.",
+    "Tecnológico de Monterrey. (s.f.). Rumbo al 2030: Educación que transforma realidades. https://dev2.tec.mx/sites/default/files/repositorio/rumbo2030/rumbo-al-2030-grupo-educativo-tec.pdf",
+    "Vesselinov, R., & Grego, J. (2012). Duolingo effectiveness study: Final report. City University of New York; University of South Carolina.",
+    "Wouters, P., van Nimwegen, C., van Oostendorp, H., & van der Spek, E. D. (2013). A meta-analysis of the cognitive and motivational effects of serious games. Journal of Educational Psychology, 105(2), 249–265. https://doi.org/10.1037/a0031311",
+  ],
+};

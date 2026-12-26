@@ -1,0 +1,162 @@
+/* =========================================================
+   El aprendizaje con videojuegos · estilos generales
+   Se carga después de Bootstrap 5.3 en todas las páginas.
+   ========================================================= */
+
+/* ---------- Colores y tipografía ---------- */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d1b22);
+  --ink:light-dark(#14161f,#eef3f6);
+  --muted:light-dark(#4a5163,#a9b8c1);
+  --linea:light-dark(#dfe5ee,#26414c);
+  --tarjeta:light-dark(#f1f6ff,#132e38);
+  --cielo1:light-dark(#7db4ff,#0f2f45);
+  --cielo2:light-dark(#d2e7ff,#1a4658);
+  --cielo-band:light-dark(#d9eaff,#102a35);
+  --ladrillo:light-dark(#c4480b,#8f3a0b);
+  --ladrillo-d:light-dark(#8a3207,#5e2507);
+  --ladrillo-l:light-dark(#e8743c,#b5541c);
+  --moneda:#fcbc3c;
+  --acento:light-dark(#e0301e,#ff6b4a);
+  --azul:light-dark(#2563d9,#5ca8ff);
+  --verde:#3fb24a;
+  --colina1:light-dark(#b5e3a9,#1f4a45);
+  --colina2:light-dark(#72c46a,#2a6355);
+  --nube:light-dark(#ffffff,#d6e3ec);
+  --noche:light-dark(#13303b,#08161c);
+  --panel:#183a46;
+  --sombra:light-dark(#14161f,#000000);
+  --f-titulo:"Pixelify Sans","Courier New",ui-monospace,monospace;
+  --f-texto:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --alto-nav:68px;
+}
+:root[data-bs-theme=light],:root[data-theme=light]{color-scheme:light}
+:root[data-bs-theme=dark],:root[data-theme=dark]{color-scheme:dark}
+
+/* Bootstrap toma los colores y fuentes del sitio */
+:root,[data-bs-theme=light],[data-bs-theme=dark]{
+  --bs-body-font-family:var(--f-texto);
+  --bs-body-font-size:17px;
+  --bs-body-line-height:1.6;
+  --bs-body-bg:var(--bg);
+  --bs-body-color:var(--ink);
+  --bs-secondary-color:var(--muted);
+  --bs-border-color:var(--linea);
+  --bs-link-color-rgb:37,99,217;
+  --bs-link-hover-color-rgb:20,70,170;
+  --bs-heading-color:inherit;
+  --bs-emphasis-color:var(--ink);
+  --bs-focus-ring-color:rgba(252,188,60,.55);
+}
+[data-bs-theme=dark]{--bs-link-color-rgb:92,168,255;--bs-link-hover-color-rgb:150,200,255}
+
+*{min-width:0}
+html{scroll-padding-top:calc(var(--alto-nav) + 64px)}
+body{background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.titulo{font-family:var(--f-titulo);font-weight:700;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(38px,5.4vw,56px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,42px);max-width:24ch}
+h3{font-size:22px}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--moneda);outline-offset:3px;border-radius:4px}
+.saltar{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:2000;border-radius:6px}
+.saltar:focus{left:8px}
+.intro{font-size:18px;color:var(--muted);max-width:68ch}
+.fuente-mini{font-size:13px;opacity:.8;margin:.4em 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Bandas de color a todo lo ancho ---------- */
+.band{padding-block:clamp(44px,6vw,88px)}
+.blanca{background:var(--bg)}
+.cielo{background:var(--cielo-band)}
+.ladrillo{background:var(--ladrillo) repeating-linear-gradient(0deg,transparent 0 30px,rgba(0,0,0,.14) 30px 32px);color:#fff}
+.ladrillo .intro{color:#ffe7d8}
+.noche{background:var(--noche);color:#f2f6f8}
+.noche .intro{color:#b9cdd6}
+
+/* ---------- Botones con estilo de videojuego ---------- */
+.btn-juego,.btn-juego-claro,.btn-lcd{
+  --bs-btn-padding-x:22px;--bs-btn-padding-y:11px;--bs-btn-font-family:var(--f-titulo);--bs-btn-font-size:17px;--bs-btn-font-weight:700;
+  --bs-btn-border-width:3px;--bs-btn-border-radius:10px;--bs-btn-border-color:var(--sombra);--bs-btn-hover-border-color:var(--sombra);--bs-btn-active-border-color:var(--sombra);
+  min-height:48px;box-shadow:4px 4px 0 var(--sombra);transition:transform .08s,box-shadow .08s}
+.btn-juego:hover,.btn-juego-claro:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--sombra)}
+.btn-juego:active,.btn-juego-claro:active,.btn-lcd:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sombra)}
+.btn-juego{--bs-btn-bg:var(--acento);--bs-btn-color:#fff;--bs-btn-hover-bg:var(--acento);--bs-btn-hover-color:#fff;--bs-btn-active-bg:var(--acento);--bs-btn-active-color:#fff}
+.btn-juego-claro{--bs-btn-bg:#fff;--bs-btn-color:#14161f;--bs-btn-hover-bg:#fff;--bs-btn-hover-color:#14161f;--bs-btn-active-bg:#fff;--bs-btn-active-color:#14161f}
+.btn-chico{min-height:44px;font-weight:600}
+
+/* ---------- Barra de navegación ---------- */
+.barra{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:3px solid var(--sombra);min-height:var(--alto-nav);--bs-navbar-padding-y:8px}
+.barra .navbar-brand{display:flex;align-items:center;gap:10px;font:700 19px var(--f-titulo);color:var(--ink)}
+.barra .nav-link{font-weight:700;color:var(--muted);padding:10px 14px!important;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.barra .nav-link:hover{color:var(--ink);background:var(--tarjeta)}
+.barra .nav-link.active{color:var(--ink);background:var(--tarjeta);box-shadow:inset 0 -3px 0 var(--acento)}
+.barra .navbar-toggler{border:2px solid var(--sombra);border-radius:8px;min-height:44px;min-width:48px}
+[data-bs-theme=dark] .barra .navbar-toggler-icon{filter:invert(1)}
+.hud{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);padding:6px 10px;border:2px solid var(--sombra);border-radius:10px;background:var(--tarjeta);min-height:44px}
+.hud:hover{color:var(--ink)}
+.hud-nv{font:700 15px var(--f-titulo)}
+.hud-barra{width:86px;height:10px;border:2px solid var(--sombra);border-radius:3px;background:var(--bg);overflow:hidden}
+.hud-barra span{display:block;height:100%;background:var(--moneda);transition:width .4s}
+.hud-pts{font:600 13px var(--f-texto);color:var(--muted);white-space:nowrap}
+@media (max-width:991.98px){.barra .navbar-nav{padding:10px 0 6px}}
+@media (max-width:560px){.hud-pts{display:none}.hud-barra{width:52px}.barra .navbar-brand span{display:none}}
+
+/* ---------- Cabecera de páginas internas ---------- */
+.cabecera{padding-block:clamp(36px,5vw,64px) clamp(28px,4vw,44px);background:linear-gradient(var(--cielo1),var(--cielo2));border-bottom:3px solid var(--sombra)}
+.cabecera.oscura{background:var(--noche);color:#f2f6f8}
+.cabecera .ruta{font-size:14px;font-weight:700;margin-bottom:10px}
+.cabecera .ruta a{color:inherit}
+.cabecera p{font-size:19px;max-width:62ch;margin:0}
+
+/* ---------- Piezas compartidas ---------- */
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}
+.chips li{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;border:2px solid var(--sombra);background:var(--bg)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros button{min-height:44px;padding:8px 16px;border:2px solid var(--sombra);border-radius:999px;background:var(--bg);color:var(--ink);font:700 15px var(--f-texto);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.etq{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;color:#fff}
+.etq.tec{background:var(--azul)}.etq.ife{background:#7a4fc0}.etq.mundo{background:var(--ladrillo)}
+.marco{background:var(--tarjeta);border:3px solid var(--sombra);border-radius:14px;box-shadow:5px 5px 0 var(--sombra)}
+
+/* Panel del jugador (inicio y juego) */
+.perfil{background:var(--panel);color:#f2f6f8;border:3px solid #000;border-radius:16px;padding:20px;box-shadow:6px 6px 0 rgba(0,0,0,.45)}
+.perfil h3{font-size:19px;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.perfil h3 span{font:600 14px var(--f-texto);opacity:.75}
+.perfil-nv{display:flex;align-items:center;gap:14px}
+.nv-num{width:58px;height:58px;display:grid;place-items:center;background:var(--moneda);color:#14161f;border:3px solid #000;border-radius:12px;font:700 30px var(--f-titulo);flex:none}
+.perfil-nv b{display:block;font:700 24px var(--f-titulo)}
+.perfil-nv div span{font-size:14px;opacity:.85}
+.barra-xp{height:14px;border:3px solid #000;border-radius:4px;background:#0c2129;overflow:hidden;margin-top:14px}
+.barra-xp span{display:block;height:100%;background:var(--moneda);transition:width .5s}
+.insignias{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.insignia{background:#0f2b35;border:2px solid #000;border-radius:10px;padding:10px 6px;text-align:center;font-size:12.5px;line-height:1.25;font-weight:700}
+.insignia svg{width:32px;height:32px;display:block;margin:0 auto 6px;color:var(--moneda)}
+.insignia.bloq{opacity:.38}
+.insignia.bloq svg{color:#8aa3ad}
+.mini-btn{min-height:44px;padding:8px 14px;font:600 14px var(--f-texto);border-radius:8px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.mini-btn:hover{background:rgba(255,255,255,.1)}
+
+/* ---------- Avisos (toasts de Bootstrap) ---------- */
+.toast-container{z-index:1090}
+.toast-xp{--bs-toast-bg:#14161f;--bs-toast-color:#fff;--bs-toast-border-width:3px;--bs-toast-border-color:var(--moneda);--bs-toast-border-radius:12px;--bs-toast-max-width:360px;border:3px solid var(--moneda)!important;font:700 15px var(--f-texto);box-shadow:4px 4px 0 rgba(0,0,0,.4)}
+.toast-xp svg{width:26px;height:26px;color:var(--moneda);flex:none}
+
+/* ---------- Modales de Bootstrap con el estilo del sitio ---------- */
+.modal-content{border:3px solid var(--sombra);border-radius:16px;box-shadow:8px 8px 0 var(--sombra);background:var(--bg);color:var(--ink)}
+.modal-header{border-bottom:2px dashed var(--linea)}
+.modal-title{font-family:var(--f-titulo);font-size:24px}
+
+/* ---------- Confeti ---------- */
+.confeti{position:fixed;inset:0;pointer-events:none;z-index:1100}
+
+/* ---------- Pie de página ---------- */
+.pie{background:#14161f;color:#e9eef2;padding-block:44px}
+.pie b{font-family:var(--f-titulo);font-size:18px}
+.pie p{font-size:14px;opacity:.85;margin:.4em 0 0}
+.pie a{color:#fff}
+.pie nav a{display:inline-block;margin-right:16px;min-height:44px;line-height:44px;font-weight:700}
+
+/* Márgenes laterales de al menos 16px en pantallas chicas */
+.container-xl{--bs-gutter-x:2rem}
